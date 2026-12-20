@@ -24,7 +24,7 @@ function save() {
   }
 }
 const math = (s, block = false) =>
-    katex.renderToString(s, {
+    katex.renderToString(typeset(s), {
       displayMode: block,
       throwOnError: false,
       strict: false,
@@ -205,7 +205,7 @@ function quiz() {
     link("practice", "← Тренировка", "crumb") +
     `<div class="narrow panel"><div class="tag">Выбор метода</div><h2>Какая формула подойдёт?</h2><p>${inline(task(idx, 8, state.advanced ? Math.floor(Math.random() * 2) : -1).q)}</p><div class="grid">${a
       .sort(() => Math.random() - 0.5)
-      .map((i) => btn(math(topics[i][3]), "pick(" + i + ",this)", "formula"))
+      .map((i) => btn(math(topics[i][3], true), "pick(" + i + ",this)", "formula"))
       .join(
         "",
       )}</div><p id="why"></p>${btn("Следующий вопрос →", "render()")}</div>`
@@ -218,3 +218,27 @@ function pick(i, b) {
       ? "Верно. " + topics[i][2] + " " + link("topic/" + i, "К теме", "")
       : "Эта формула относится к теме «" + title(i) + "». Попробуйте ещё раз.";
 }
+
+// Only replace unambiguous fractions. Preserve raw text in the slide archive.
+function typeset(s) {
+  const exact = {
+    "m/n": String.raw`\frac{m}{n}`,
+    "A_n^m/P_m": String.raw`\frac{A_n^m}{P_m}`,
+    "P_n/P_{n-m}": String.raw`\frac{P_n}{P_{n-m}}`,
+    "P_n/(P_mP_{n-m})": String.raw`\frac{P_n}{P_m P_{n-m}}`,
+    "n!/(n-m)!": String.raw`\frac{n!}{(n-m)!}`,
+    "n!/[m!(n-m)!]": String.raw`\frac{n!}{m!(n-m)!}`,
+    "1/p": String.raw`\frac{1}{p}`,
+    "q/p^2": String.raw`\frac{q}{p^2}`,
+    "1/n": String.raw`\frac{1}{n}`,
+    "n/(n-1)": String.raw`\frac{n}{n-1}`,
+  };
+  if(!s.includes('/')) return s;
+  return s.split(/(=|\\approx\s*|\\le\s*|\\ge\s*)/).map(piece=>{
+    const term=piece.trim();
+    if(Object.hasOwn(exact,term))return piece.replace(term,exact[term]);
+    return piece.replace(/(^|[+\-(\s])(\d+)\/(\d+)(?=$|[+\-)\s]|,(?!\d)|\\(?:cdot|times|approx)\b)/g,
+      (_,before,a,b)=>before+'\\frac{'+a+'}{'+b+'}');
+  }).join('');
+}
+

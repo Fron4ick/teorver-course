@@ -36,23 +36,23 @@ function reference() {
     )}<section class="panel"><h2>Ещё формулы из лекций</h2>${extra.map(([name, eq, d, k], n) => `<article class="prose supplement"><h3>${link("read/" + d + "/" + k, name + " ↗", "")}</h3><div class="formula">${math(eq, true)}</div><p>${inline(extraGuide[n])}</p></article>`).join("")}</section>`;
 }
 const extra = [
-  ["Размещения", "A_n^k=n!/(n-k)!", 1, 9],
-  ["Гипергеометрический закон", "P(X=k)=C_M^k C_{N-M}^{n-k}/C_N^n", 9, 24],
+  ["Размещения", "A_n^k=\\frac{n!}{(n-k)!}", 1, 9],
+  ["Гипергеометрический закон", "P(X=k)=\\frac{C_M^k\\,C_{N-M}^{n-k}}{C_N^n}", 9, 24],
   [
     "Геометрический закон",
-    "P(X=k)=q^{k-1}p,\\quad M[X]=1/p,\\quad D[X]=q/p^2",
+    "\\begin{gathered}P(X=k)=q^{k-1}p\\\\[5pt] M[X]=\\frac{1}{p},\\quad D[X]=\\frac{q}{p^2}\\end{gathered}",
     9,
     23,
   ],
   ["Показательный закон", "F(x)=1-e^{-\\lambda x},\\quad x\\ge0", 9, 28],
   [
     "Неравенство Чебышёва",
-    "P(|X-M[X]|\\ge\\varepsilon)\\le D[X]/\\varepsilon^2",
+    "P(|X-M[X]|\\ge\\varepsilon)\\le \\frac{D[X]}{\\varepsilon^2}",
     11,
     5,
   ],
-  ["Эмпирическая функция", "F^*(x)=n_x/n", 14, 19],
-  ["Интервал Стьюдента", "\\bar x\\pm t_\\gamma S/\\sqrt{n}", 14, 52],
+  ["Эмпирическая функция", "F^*(x)=\\frac{n_x}{n}", 14, 19],
+  ["Интервал Стьюдента", "\\bar x\\pm t_\\gamma\\,\\frac{S}{\\sqrt{n}}", 14, 52],
   ["Критерий Колмогорова", "\\lambda=\\sqrt{n}\\sup_x|F^*(x)-F(x)|", 15, 26],
 ];
 function md(s) {
@@ -65,6 +65,7 @@ function md(s) {
     .replace(/\[\[Практика 1.*?Слайд (\d+)\|([^\]]+)\]\]/g, "[$2](#read/2/$1)");
   return marked
     .parse(s, { breaks: true })
+    .replace(/<p>KATEXPLACE(\d+)END<\/p>/g, (_, n) => '<div class="formula equation">'+math(parts[n],true)+'</div>')
     .replace(/KATEXPLACE(\d+)END/g, (_, n) => math(parts[n]));
 }
 function shelf(q = "") {

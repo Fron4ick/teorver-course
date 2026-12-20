@@ -433,3 +433,16 @@ html {
   }
 }
 #offlinePanel [hidden]{display:none} #offlinePanel button{max-width:100%;white-space:normal} #offlinePanel button:disabled{opacity:.6}
+.katex {letter-spacing:normal;word-spacing:normal;font-variant-numeric:normal;text-transform:none;text-indent:0}
+.formula,button.formula {font-size:clamp(17px,1.5vw,20px);padding:22px 12px;scrollbar-width:thin}
+.formula .katex-display {display:flex;justify-content:safe center;overflow:visible;padding:3px 0}
+.formula .katex-display>.katex {flex:none;width:max-content;max-width:none;overflow:visible;font-size:1.16em!important}
+.formula .katex .frac-line,.formula .katex .overline-line {border-color:currentColor}
+.slide .equation {background:transparent;border:0;border-left:2px solid var(--edge);border-radius:0;padding:12px}
+.prose p .katex,.slide p .katex,.solution li .katex,.q .katex,.hint .katex {padding:5px 2px;line-height:1.25}
+@media(max-width:600px){
+ .formula,button.formula{padding:18px 8px;font-size:16px}
+}
+.formula .katex-display {container-type:inline-size}
+.formula .katex-display>.katex {font-size:min(1.16em,6.42cqi)!important}
+@media (max-width:600px){.formula .katex-display>.katex{font-size:clamp(15px,6.42cqi,1.16em)!important}}
