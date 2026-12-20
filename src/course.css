@@ -1,0 +1,370 @@
+html {
+  scroll-padding: 20px 0;
+}
+.jump {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+.jump button {
+  padding: 10px 20px;
+}
+.jump button:last-child {
+  background: var(--wash);
+  color: var(--ac);
+}
+.lesson {
+  display: grid;
+  gap: 20px 24px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+  align-items: start;
+}
+.lesson > * {
+  min-width: 0;
+}
+.prose {
+  font-size: 16.5px;
+  line-height: 1.68;
+}
+.prose .lead {
+  font-size: 1.09em;
+  font-weight: 510;
+  line-height: 1.54;
+  margin: 12px 0 22px;
+}
+.prose h3 {
+  margin: 0 0 8px;
+}
+.prose aside {
+  padding: 10px 16px;
+  border-left: 3px solid var(--ac);
+  background: var(--wash);
+  border-radius: 0 12px 12px 0;
+  font-size: 0.93em;
+}
+.prose p .katex {
+  max-width: 100%;
+  vertical-align: middle;
+  overflow: auto;
+  display: inline-block;
+  padding: 2px 1px;
+  scrollbar-width: thin;
+  font-size: 1.09em;
+}
+.prose p:last-child,
+.lab p {
+  margin-bottom: 0;
+}
+.recall {
+  border-top: 1px solid var(--edge);
+  padding-top: 20px;
+  margin-top: 22px;
+}
+.recall summary {
+  color: var(--ac);
+  font-weight: 620;
+}
+.recall p {
+  margin: 8px 0;
+}
+.lab {
+  background:
+    radial-gradient(100% 70% at 100% 0, var(--wash), transparent), var(--sheet);
+}
+.lab h2 {
+  margin: 10px 0 16px;
+  font-size: clamp(21px, 2vw, 28px);
+}
+.livegraph {
+  background: var(--paper);
+  border-radius: 17px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin-bottom: 17px;
+}
+.livegraph svg {
+  width: 100%;
+  display: block;
+  max-height: 290px;
+  background: radial-gradient(circle, var(--line) 1px, transparent 1px) 50%
+    50% / 16px 16px;
+}
+.readout {
+  display: grid;
+  text-align: center;
+  padding: 9px 5px 14px;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  line-height: 1.35;
+}
+.readout strong {
+  color: var(--ac);
+  font-size: clamp(21px, 2.1vw, 29px);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.lab label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.lab output {
+  background: var(--wash);
+  color: var(--ac);
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+#param {
+  accent-color: var(--ac);
+  height: 42px;
+  width: 100%;
+  background: none;
+  cursor: pointer;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  margin: 0;
+  display: block;
+  touch-action: pan-y;
+}
+.scale {
+  font-size: 13px;
+  margin-top: -5px;
+  color: var(--soft);
+}
+.lab p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--soft);
+  margin-top: 12px;
+}
+#drill .levelbar {
+  margin: 0 0 12px;
+}
+.compact-label {
+  display: none;
+}
+@media (min-width: 916px) {
+  .lesson {
+    grid-template-areas: "theory lab" "worked support" "drill support" "source support";
+    grid-template-rows: auto auto auto 1fr;
+  }
+  #theory {
+    grid-area: theory;
+  }
+  #lab {
+    grid-area: lab;
+    align-self: stretch;
+  }
+  #worked {
+    grid-area: worked;
+  }
+  #drill {
+    grid-area: drill;
+  }
+  .source {
+    grid-area: source;
+  }
+  .support {
+    grid-area: support;
+    position: sticky;
+    top: 16px;
+  }
+}
+@media (max-width: 915px) {
+  .lesson {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .lesson,
+  .jump,
+  main[data-page="topic"] > section {
+    max-width: 700px;
+    margin-inline: auto;
+  }
+  .source {
+    order: 5;
+  }
+  .support {
+    order: 6;
+  }
+  .livegraph svg {
+    max-height: 245px;
+  }
+}
+@media screen and (max-width: 770px) {
+  html {
+    scroll-padding: 12px 0 calc(83px + env(safe-area-inset-bottom));
+  }
+  header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .bar {
+    min-height: 62px;
+    padding: 8px 0;
+  }
+  header nav {
+    position: fixed;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: color-mix(in srgb, var(--paper) 93%, transparent);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--edge);
+    padding: 6px 3px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -5px 20px #0001;
+  }
+  header nav a {
+    flex-direction: column;
+    justify-content: center;
+    min-height: 51px;
+    gap: 5px;
+    font-size: clamp(9px, 2.68vw, 12px);
+    padding: 5px 0;
+    letter-spacing: -0.025em;
+    border-radius: 12px;
+  }
+  header nav a svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  .full-label {
+    display: none;
+  }
+  .compact-label {
+    display: inline;
+  }
+  main {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  }
+  main:not([data-page="home"]) {
+    padding-top: 18px;
+  }
+  .tools button,
+  .jump button,
+  .levelbar button,
+  .exercise button,
+  .numbers button,
+  .toolbar select,
+  .toolbar a {
+    min-height: 44px;
+  }
+  input:not([type="checkbox"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  .jump {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+  .jump .tiny {
+    font-size: clamp(12px, 3.3vw, 15px);
+    padding: 6px 0;
+  }
+  .prose {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .prose .lead {
+    font-size: 17px;
+  }
+  .exercise input {
+    min-width: 0;
+  }
+  .exercise .row button.primary {
+    flex: 1 0 auto;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .toolbar > * {
+    flex-grow: 1;
+  }
+  .lab .tiny {
+    min-height: 40px;
+  }
+  .lesson summary {
+    padding-block: 10px;
+  }
+  main[data-page="topic"] > section .btn {
+    white-space: normal;
+    max-width: 100%;
+    text-align: left;
+  }
+  main[data-page="topic"] h1 {
+    font-size: clamp(26px, 7.4vw, 40px);
+    overflow-wrap: anywhere;
+    margin-bottom: 14px;
+  }
+}
+@media print {
+  .jump,
+  #param,
+  .scale,
+  .lab button {
+    display: none;
+  }
+  .lesson {
+    display: block;
+  }
+  .lesson > * {
+    margin-bottom: 18px;
+  }
+}
+.lab {
+  margin-top: 0;
+}
+.notation {
+  color: var(--soft);
+  font-size: 0.92em;
+}
+.finder {
+  margin: 22px 0;
+  background: linear-gradient(100deg, var(--wash), var(--sheet));
+}
+.finder summary {
+  color: var(--ink);
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+.finder select {
+  width: 100%;
+  max-width: 620px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-height: 46px;
+}
+.finder p {
+  margin: 14px 0;
+  max-width: 760px;
+}
+.finder a.btn {
+  max-width: 100%;
+  white-space: normal;
+}
+.supplement {
+  border-top: 1px solid var(--line);
+  padding: 23px 0;
+}
+.supplement p {
+  max-width: 850px;
+}
+@media screen and (max-width: 770px) {
+  .finder {
+    margin: 16px 0;
+  }
+  .finder summary {
+    font-size: 17px;
+  }
+}
