@@ -405,6 +405,12 @@ function home() {
  <h1>Теория вероятностей<br><em>и матстатистика</em></h1>
  <div class="facts"><span>${icon("layers")}24 темы</span><i></i><span>${icon("home")}16 занятий</span><i></i><span>${icon("library")}467 слайдов</span></div>
  <div class="actions">${link("topic/" + (next < 0 ? 0 : next), (next < 0 ? "Повторить курс" : num ? "Продолжить · " + code(next) : "Начать с А1") + icon("arrow", 20), "btn primary")}${link("plan", icon("calendar") + "План на 2 дня", "btn ghost")}</div></div>${curve()}</div>
+ <details class="panel finder" id="offlinePanel"><summary>Установка и доступ без интернета</summary>
+ <p id="installHelp">На Android откройте сайт в Chrome. В меню ⋮ выберите «Добавить на главный экран», затем «Установить».</p>
+ <button class="primary" id="installCourse" hidden>Установить ТеорВер</button>
+ <p id="offlineStatus" role="status"></p>
+ <button id="downloadSlides" disabled>Скачать слайды · до 48 МБ</button>
+ <p><small>Тексты, графики и задачи сохраняются автоматически. Оригиналы слайдов можно скачать заранее или открывать по одному. Очистка данных сайта удалит загрузки и прогресс.</small></p></details>
  <section><div class="spread sectionhead"><h2>Карта курса</h2><div class="row progress"><span>Умею <b>${num} из 24</b></span><div class="track"><div style="width:${(num / 24) * 100}%"></div></div><strong>${Math.round((100 * num) / 24)}%</strong></div></div><div class="map">${groups.map((_, j) => moduleCard(j)).join("")}</div></section>
  ${guide()}<section class="grid extras">${link("exam", icon("exam", 30) + '<div><span class="tag">Самопроверка</span><h2>Пробный билет</h2>Пять задач с проверкой и разбором.</div>' + icon("arrow", 22), "card")}${link("library", icon("library", 30) + '<div><span class="tag">Первоисточники</span><h2>Библиотека занятий</h2>Конспекты, рукописные слайды и проверка расчётов.</div>' + icon("arrow", 22), "card")}</section>`;
 }

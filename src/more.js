@@ -186,6 +186,7 @@ function render() {
   app.dataset.hard = String(state.advanced);
   app.innerHTML = view[tab]();
   initGraph();
+  window.refreshPwa?.();
   document.querySelectorAll("nav a").forEach((a) =>
     a.classList.toggle(
       "on",

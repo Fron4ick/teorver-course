@@ -432,3 +432,4 @@ html {
     padding: 7px;
   }
 }
+#offlinePanel [hidden]{display:none} #offlinePanel button{max-width:100%;white-space:normal} #offlinePanel button:disabled{opacity:.6}
