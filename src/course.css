@@ -368,3 +368,67 @@ html {
     font-size: 17px;
   }
 }
+.lookup {
+  width: min(640px, 95vw);
+  padding: 16px;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 22px;
+  margin: auto;
+  box-shadow: 0 20px 70px #0005;
+}
+.lookup::backdrop {
+  background: #060611aa;
+  backdrop-filter: blur(8px);
+}
+.lookup form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.lookup input {
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+}
+.lookup form button {
+  font-size: 23px;
+  padding: 4px 14px;
+}
+.lookup section {
+  overflow: auto;
+  max-height: 58dvh;
+  margin: 10px 0 0;
+  overscroll-behavior: contain;
+}
+.lookup a {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.lookup a:hover,
+.lookup a:focus-visible {
+  background: var(--wash);
+  border-radius: 12px;
+}
+@media (max-width: 395px) {
+  .bar .tools > button {
+    padding-inline: 7px;
+  }
+  .bar .brand {
+    gap: 4px;
+    font-size: 19px;
+  }
+  .bar .tools {
+    gap: 4px;
+  }
+}
+@media (min-width: 916px) and (max-width: 1010px) {
+  header nav a {
+    padding: 7px;
+  }
+}

@@ -10,5 +10,8 @@ books.forEach((book, i) => book.slides.forEach((_, j) => {
   count++;
 }));
 if (books.length !== 16 || count !== 467) throw Error('Incomplete library');
-writeFileSync('public/index.html', html);
+const preact = readFileSync('node_modules/preact/dist/preact.umd.js', 'utf8');
+const license = readFileSync('node_modules/preact/LICENSE', 'utf8');
+const search = '<!--' + license + '--><script>' + preact + '\n' + read('lookup.js') + '\n</script>';
+writeFileSync('public/index.html', html.replace('</body>', () => search + '</body>'));
 console.log('Built course with ' + count + ' slides');
