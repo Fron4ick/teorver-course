@@ -22,6 +22,7 @@
       .toLowerCase()
       .replaceAll("ё", "е")
       .match(/[а-яa-z0-9]+/g) || [];
+  let prior = "";
   const clean = (s) =>
     s
       .replace(/\\\((.*?)\\\)/gs, (_, v) => "$" + v + "$")
@@ -93,6 +94,7 @@
       seq++;
       page = id;
       lastTopic = active();
+      prior = "";
       chat.replaceChildren();
       const place =
         lastTopic !== null
@@ -144,6 +146,7 @@
   });
   el("tClose").onclick = () => panel.close();
   engine.onchange = () => {
+    prior = "";
     seq++;
     el("connect").hidden = engine.value === "book";
     el("tKey").value = "";
@@ -303,6 +306,7 @@
       return append("Введите код подключения или выберите «По материалам».");
     const pending = append("Готовлю ответ…");
     const context = [
+      prior,
       t ? [t[0], t[2], t[3], notation[i], ...l.slice(0, 4)].join("\n") : "",
       task ? current.q + "\n" + plain : "",
       source?.body || "",
@@ -327,9 +331,25 @@
       if (!r.ok || !result.answer)
         throw Error(result.error || "Проверьте код и локальный сервер.");
       if (seq === id)
+        prior =
+          "Предыдущий вопрос и ответ (кратко) " +
+          q.slice(0, 200) +
+          " / " +
+          result.answer.slice(0, 460);
+      if (seq === id)
         append(
           "<small>Ответ модели · материалы для сверки ниже</small><p>" +
-            inline(clean(result.answer)) +
+            clean(result.answer)
+              .split(/(\$[^$]+\$)/g)
+              .map((part, k) =>
+                k % 2
+                  ? inline(part)
+                  : esc(part).replace(
+                      /\*\*([^*\n]+)\*\*/g,
+                      "<strong>$1</strong>",
+                    ),
+              )
+              .join("") +
             "</p>" +
             foot,
         );
