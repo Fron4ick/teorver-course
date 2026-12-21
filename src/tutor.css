@@ -1,0 +1,150 @@
+.tOpen {
+  background: var(--wash);
+  color: var(--ac);
+  border: 1px solid var(--edge);
+  margin: 0 0 16px;
+  min-height: 44px;
+}
+.intro .tOpen {
+  margin: 0;
+}
+.tutor {
+  box-sizing: border-box;
+  width: min(490px, 96vw);
+  height: min(820px, 94dvh);
+  max-height: 96dvh;
+  margin: auto 2vw auto auto;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 28px 95px #0005;
+}
+.tutor[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tutor::backdrop {
+  background: #080b1944;
+  backdrop-filter: blur(3px);
+}
+.tutor h2 {
+  margin: 4px 0 0;
+  font-size: 23px;
+}
+.tutor .tRow,
+.tutor form {
+  display: flex;
+  gap: 7px;
+  min-width: 0;
+}
+.tutor :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 8px;
+}
+.tutor #connect input {
+  margin-top: 5px;
+}
+.tutor #chat {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-right: 3px;
+}
+.tutor .turn {
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 5px 17px 17px;
+  margin: 9px 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.tutor .user {
+  background: var(--wash);
+  width: fit-content;
+  margin-left: auto;
+  border-radius: 17px 5px 17px 17px;
+}
+.tutor .turn p {
+  margin: 5px 0 0;
+}
+.tutor .turn .formula {
+  margin: 5px auto 10px;
+  padding: 13px 6px;
+}
+.tutor .turn .katex {
+  letter-spacing: normal;
+}
+.tutor .turn :not(.katex-display) > .katex {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  overflow: auto;
+  padding: 3px 1px;
+}
+.tutor .tSources,
+.tutor #actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tutor .tSources {
+  margin-top: 12px;
+  line-height: 1.3;
+}
+.tutor .tSources a {
+  color: var(--ac);
+  font-size: 13px;
+  text-decoration: underline;
+}
+.tutor #actions button {
+  font-size: 13px;
+  color: var(--ac);
+  padding: 7px 10px;
+  min-height: 35px;
+}
+.tutor #tClose,
+.tutor form button {
+  font-size: 21px;
+  padding: 4px 15px;
+}
+@media (max-width: 700px) {
+  .tutor {
+    width: 100%;
+    max-width: 100%;
+    height: 96dvh;
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+    padding: 15px 12px max(14px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .tutor #actions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .tutor #actions button {
+    white-space: nowrap;
+    min-height: 42px;
+  }
+  .tutor .tRow select {
+    font-size: 13px;
+  }
+  .tutor input {
+    font-size: 16px;
+  }
+  .intro .tOpen {
+    min-height: 38px;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}

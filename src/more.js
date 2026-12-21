@@ -188,6 +188,7 @@ function render() {
   app.innerHTML = view[tab]();
   initGraph();
   window.refreshPwa?.();
+  window.mountTutor?.();
   document.querySelectorAll("nav a").forEach((a) =>
     a.classList.toggle(
       "on",

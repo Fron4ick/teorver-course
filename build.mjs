@@ -26,13 +26,20 @@ const search =
   "\n</script>";
 import { createHash } from "node:crypto";
 const output = html
+  .replace("</head>", () => "<style>" + read("tutor.css") + "</style></head>")
   .replace(
     "</head>",
     '<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#101121"></head>',
   )
   .replace(
     "</body>",
-    () => search + "<script>" + read("pwa.js") + "</script></body>",
+    () =>
+      search +
+      "<script>" +
+      read("pwa.js") +
+      "\n;" +
+      read("tutor.js") +
+      "</script></body>",
   );
 const worker = read("worker.js");
 const revision = createHash("sha256")
