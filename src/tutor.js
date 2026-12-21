@@ -114,6 +114,8 @@
               "Подсказка",
               "Проверь ответ",
               "Разбор задачи",
+              "Что повторить?",
+              "Ещё задача",
             ]
           : tab === "read"
             ? ["Разбери слайд", "Объясни метод"]
@@ -180,7 +182,11 @@
           .map((p) => ({ p, n: match(p.body, keys) }))
           .sort((a, b) => b.n - a.n)[0]
       : null;
-    const source = slide || (hit?.n >= Math.min(2, keys.length) ? hit.p : null);
+    const source =
+      slide ||
+      (i === null && hit?.n >= Math.max(1, Math.ceil(keys.length * 0.6))
+        ? hit.p
+        : null);
     return { i, source };
   }
   async function ask(q) {
@@ -190,18 +196,57 @@
     question.value = "";
     append(esc(q), "user");
     const mode = el("tMode").value;
+    if (active() !== null && q === "Ещё задача") {
+      panel.close();
+      fresh();
+      return;
+    }
+    if (q === "Что повторить?") {
+      const stats = topics
+        .map((t, i) => {
+          const list = Object.entries(state.answers || {}).filter(
+            ([id, o]) =>
+              id.split(":")[0] === String(i) && (o.checked || o.solved),
+          );
+          const unresolved = list.filter(([, a]) => !a.solved).length;
+          return { i, n: list.length, unresolved };
+        })
+        .filter((s) => s.n)
+        .sort((a, b) => b.unresolved - a.unresolved);
+      return append(
+        stats.length
+          ? "Проверенные варианты в этом браузере" +
+              stats
+                .slice(0, 4)
+                .map(
+                  (s) =>
+                    "<p>" +
+                    link("topic/" + s.i, esc(title(s.i)), "") +
+                    " · решено " +
+                    (s.n - s.unresolved) +
+                    " из " +
+                    s.n +
+                    "</p>",
+                )
+                .join("")
+          : "Сначала проверьте ответ в тренажёре. Здесь появятся темы с нерешёнными вариантами.",
+      );
+    }
     let { i, source } = choose(q);
     const task =
       active() !== null &&
       /задач|подсказ|ответ|решени|провер/i.test(q.toLowerCase());
-    if (task) i = active();
+    if (task) {
+      i = active();
+      source = null;
+    }
     const t = topics[i],
       l = lessons[i],
       links = [];
     if (t) {
       lastTopic = i;
       links.push(link("topic/" + i, esc(t[0]), ""));
-      for (const r of t[1].split(" ").slice(0, 1))
+      for (const r of t[1].split(" ").slice(0, 2))
         links.push(link("read/" + r.replace(".", "/"), "Слайд " + r, ""));
     }
     if (source) links.push(link(source.route, esc(source.name), ""));
@@ -213,8 +258,9 @@
       html = "";
     if (task) {
       const ans =
-        q.match(/(?:ответ|проверь)\s*[=:]?\s*([+\d.,−-][\d.,/ −-]*)/iu)?.[1]?.trim() ||
-        current.input;
+        q
+          .match(/(?:ответ|проверь)\s*[=:]?\s*([+\d.,−-][\d.,/ −-]*)/iu)?.[1]
+          ?.trim() || current.input;
       if (/провер|мой ответ/iu.test(q)) {
         return append(
           ans
@@ -306,4 +352,3 @@
     if (e.target.matches("button")) ask(e.target.textContent);
   };
 })();
-
