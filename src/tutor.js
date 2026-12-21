@@ -340,14 +340,12 @@
         append(
           "<small>Ответ модели · материалы для сверки ниже</small><p>" +
             clean(result.answer)
-              .split(/(\$[^$]+\$)/g)
+              .replace(/^---+\s*$/gm, "")
+              .split(/(\*\*[\s\S]+?\*\*)/g)
               .map((part, k) =>
                 k % 2
-                  ? inline(part)
-                  : esc(part).replace(
-                      /\*\*([^*\n]+)\*\*/g,
-                      "<strong>$1</strong>",
-                    ),
+                  ? "<strong>" + inline(part.slice(2, -2)) + "</strong>"
+                  : inline(part),
               )
               .join("") +
             "</p>" +
