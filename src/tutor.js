@@ -275,9 +275,18 @@
             : "Введите число в задаче или напишите «Проверь ответ 1/2».",
         );
       }
-      plain = /подсказ/iu.test(q)
-        ? current.h
-        : [current.h, ...current.steps, "Ответ ≈ " + fmt(current.a)].join("\n");
+      if (/подсказ/iu.test(q)) plain = current.h;
+      else {
+        const { general, def, result } = formulaSolution(current);
+        const lines = [general, def, result].filter(Boolean);
+        plain = lines.map((x) => "$" + x + "$").join("\n");
+        if (engine.value === "book")
+          return append(
+            lines
+              .map((x) => '<div class="formula">' + math(x, true) + "</div>")
+              .join("") + foot,
+          );
+      }
     } else if (source && (!t || /слайд/iu.test(q)))
       html = '<article class="slide">' + md(source.body) + "</article>";
     else if (t) {

@@ -446,3 +446,15 @@ html {
 .formula .katex-display {container-type:inline-size}
 .formula .katex-display>.katex {font-size:min(1.16em,6.42cqi)!important}
 @media (max-width:600px){.formula .katex-display>.katex{font-size:clamp(15px,6.42cqi,1.16em)!important}}
+.solution>.tag{display:block;margin:18px 0 6px;color:var(--soft)}
+.solution>.formula{margin:6px 0 12px;padding:16px 8px;overflow-x:auto}
+.solution>.formula:last-of-type{color:var(--ac);border-color:var(--ac)}
+.solution .derivation summary{font-size:14px;color:var(--soft)}
+.solution .derivation p{margin:10px 0;line-height:1.65}
+.derivation p .katex{display:inline-block;max-width:100%;vertical-align:middle;overflow:auto;padding:4px 0}
+.solution .substituted{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 7px;overflow:visible}
+.solution .substituted>div{max-width:100%;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.solution .substituted .katex-display{container-type:normal}
+.solution .substituted .katex-display>.katex{font-size:1.07em!important}
+.solution .substituted>div:last-child{color:var(--ink)}
+.solution>.formula{scrollbar-color:var(--ac) transparent}
